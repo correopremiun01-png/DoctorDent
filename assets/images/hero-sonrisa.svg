@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" role="img" aria-label="Ilustración de un diente sano y brillante con escudo de protección">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCEBFF"/><stop offset="1" stop-color="#B9D6FF"/></linearGradient>
+    <linearGradient id="tooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6EDF5"/></linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F80FF"/><stop offset="1" stop-color="#0A2A66"/></linearGradient>
+    <linearGradient id="brush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C5CFDA"/><stop offset="1" stop-color="#F3F6F9"/></linearGradient>
+  </defs>
+  <circle cx="290" cy="250" r="215" fill="url(#bg)"/>
+  <circle cx="290" cy="250" r="165" fill="#fff" opacity=".45"/>
+  <g opacity=".7" fill="#fff">
+    <circle cx="110" cy="120" r="10"/><circle cx="470" cy="390" r="14"/><circle cx="485" cy="110" r="7"/>
+  </g>
+  <!-- cepillo -->
+  <g transform="rotate(-32 420 330)">
+    <rect x="330" y="318" width="190" height="22" rx="11" fill="url(#brush)" stroke="#AEBBCB" stroke-width="2"/>
+    <rect x="300" y="314" width="52" height="30" rx="8" fill="#1D6FE8"/>
+    <g fill="#9CC4FF"><rect x="304" y="296" width="6" height="20" rx="3"/><rect x="314" y="294" width="6" height="22" rx="3"/><rect x="324" y="296" width="6" height="20" rx="3"/><rect x="334" y="294" width="6" height="22" rx="3"/><rect x="344" y="296" width="6" height="20" rx="3"/></g>
+  </g>
+  <!-- sombra -->
+  <ellipse cx="282" cy="432" rx="120" ry="14" fill="#0A1F44" opacity=".08"/>
+  <!-- diente -->
+  <path d="M282 92c-34 0-50 16-76 16s-42-18-68-8-40 46-24 104 26 84 34 132 18 74 34 74 24-34 32-70 18-50 68-50 60 16 68 50 16 70 32 70 26-26 34-74 18-74 34-132 2-94-24-104-42 8-68 8-42-16-76-16z" fill="url(#tooth)" stroke="#AEBBCB" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M356 140c18 6 28 22 26 46" stroke="#CFE6FF" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- cara amigable -->
+  <circle cx="246" cy="230" r="11" fill="#0A1F44"/><circle cx="318" cy="230" r="11" fill="#0A1F44"/>
+  <circle cx="250" cy="226" r="3.5" fill="#fff"/><circle cx="322" cy="226" r="3.5" fill="#fff"/>
+  <path d="M252 266c16 18 44 18 60 0" stroke="#0A1F44" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="224" cy="262" r="9" fill="#9CC4FF" opacity=".7"/><circle cx="340" cy="262" r="9" fill="#9CC4FF" opacity=".7"/>
+  <!-- escudo -->
+  <g transform="translate(96 250)">
+    <path d="M50 0l46 16v34c0 32-20 56-46 66C24 106 4 82 4 50V16z" fill="url(#shield)"/>
+    <path d="M30 56l14 14 26-30" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <!-- destellos -->
+  <g fill="#1D6FE8">
+    <path d="M430 160l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/>
+    <path d="M150 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" opacity=".7"/>
+    <path d="M455 250l3.5 8 8 3.5-8 3.5-3.5 8-3.5-8-8-3.5 8-3.5z" opacity=".6"/>
+  </g>
+</svg>

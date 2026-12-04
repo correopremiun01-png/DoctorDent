@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoctorQDent | Consultorio dental en Lima para jóvenes y universitarios</title>
+  <meta name="description" content="DoctorQDent: más de 20 años cuidando sonrisas en Lima. Planes para universitarios, precios claros y agenda de citas en línea.">
+  <meta name="theme-color" content="#0A1F44">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/chatbot.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="demo-banner" role="note">
+    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+    Prototipo de demostración: precios, dentistas y reservas son ficticios. No se realizan citas ni cobros reales.
+  </div>
+
+  <!-- ============ BARRA DE NAVEGACIÓN ============ -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Navegación principal">
+      <a href="#inicio" class="brand" aria-label="DoctorQDent, ir al inicio">
+        <img src="./assets/icons/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name">Doctor<span>Q</span>Dent</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="#planes" class="nav-link">Planes</a></li>
+        <li><a href="#agenda" class="nav-link">Agenda</a></li>
+        <li><a href="#beneficios" class="nav-link">Beneficios</a></li>
+        <li><a href="#faq" class="nav-link">Preguntas</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        <li class="nav-mobile-actions">
+          <button type="button" class="btn btn-outline btn-block" data-action="open-mycita">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Mi cita
+          </button>
+          <button type="button" class="btn btn-primary btn-block" data-action="open-booking">
+            <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Agendar cita
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost hide-mobile" data-action="open-mycita">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Mi cita
+        </button>
+        <button type="button" class="btn btn-primary hide-mobile" data-action="open-booking">
+          Agendar cita
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> 15 % de descuento con tu carné universitario</span>
+          <h1>Tu sonrisa en manos expertas, <span class="text-gradient">sin complicarte la vida</span></h1>
+          <p class="lead">Más de 20 años cuidando sonrisas en Lima. Precios claros, planes pensados para estudiantes y citas que separas en menos de un minuto, entre clase y clase.</p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary btn-lg" data-action="open-booking">
+              <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Agendar mi cita
+            </button>
+            <a href="#planes" class="btn btn-outline btn-lg">Ver planes</a>
+          </div>
+          <ul class="hero-stats" aria-label="Datos del consultorio">
+            <li><strong>20+</strong><span>años de experiencia</span></li>
+            <li><strong>4</strong><span>especialistas</span></li>
+            <li><strong>Desde S/ 29</strong><span>plan mensual</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <img src="./assets/images/hero-sonrisa.svg" alt="Ilustración de un diente sano protegido por un escudo" width="560" height="500">
+          <div class="float-card float-card--top" aria-live="polite">
+            <span class="float-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+            <div>
+              <small>Próximo horario libre</small>
+              <strong id="hero-next-slot">Calculando…</strong>
+            </div>
+          </div>
+          <div class="float-card float-card--bottom">
+            <span class="float-icon float-icon--silver"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></span>
+            <div>
+              <small>Esterilización</small>
+              <strong>Protocolo certificado</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FUNCIONALIDADES ============ -->
+    <section class="section section--tight" id="funcionalidades" aria-labelledby="func-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Todo en un solo lugar</span>
+          <h2 id="func-title">¿Qué puedes hacer aquí?</h2>
+          <p>Resuelve tu atención dental desde el celular, sin llamadas ni esperas.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+            <h3>Explorar tratamientos</h3>
+            <p>Busca y filtra servicios con precios claros y descuento estudiante.</p>
+            <a href="#servicios" class="link-btn">Ver servicios <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+            <h3>Comparar planes</h3>
+            <p>Mira lado a lado qué incluye cada plan mensual o anual.</p>
+            <button type="button" class="link-btn" data-action="open-compare">Comparar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i></span>
+            <h3>Ver agendas</h3>
+            <p>Consulta los horarios libres de cada dentista por día.</p>
+            <a href="#agenda" class="link-btn">Ver agenda <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span>
+            <h3>Agendar una cita</h3>
+            <p>Elige tratamiento, dentista y hora. Recibes un código al instante.</p>
+            <button type="button" class="link-btn" data-action="open-booking">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
+            <h3>Consultar tu cita</h3>
+            <p>Revisa el estado de tu reserva o cancélala con tu código.</p>
+            <button type="button" class="link-btn" data-action="open-mycita">Mi cita <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i></span>
+            <h3>Hablar con Denty</h3>
+            <p>Nuestro asistente te recomienda tratamientos y te ayuda a reservar.</p>
+            <button type="button" class="link-btn" data-action="open-chat">Abrir chat <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section section--alt" id="servicios" aria-labelledby="serv-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Servicios</span>
+          <h2 id="serv-title">Tratamientos con precios claros</h2>
+          <p>Sin sorpresas: sabes cuánto cuesta antes de sentarte en el sillón.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <label class="search-field" for="service-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span class="sr-only">Buscar tratamiento</span>
+            <input type="search" id="service-search" placeholder="Busca: limpieza, brackets, dolor…" autocomplete="off">
+          </label>
+          <div class="chip-group" id="service-filters" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+
+        <p class="results-count" id="service-count" aria-live="polite"></p>
+        <div class="service-grid" id="service-grid"></div>
+        <div class="empty-state" id="service-empty" hidden>
+          <i class="fa-regular fa-face-frown-open" aria-hidden="true"></i>
+          <p>No encontramos tratamientos con esa búsqueda.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="service-reset">Limpiar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANES ============ -->
+    <section class="section" id="planes" aria-labelledby="planes-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Planes</span>
+          <h2 id="planes-title">Cuida tu sonrisa todo el año</h2>
+          <p>Una cuota fija al mes y descuentos en todos tus tratamientos.</p>
+        </div>
+
+        <div class="billing-toggle reveal" role="group" aria-label="Tipo de pago">
+          <button type="button" class="billing-option is-active" data-billing="monthly" aria-pressed="true">Mensual</button>
+          <button type="button" class="billing-option" data-billing="annual" aria-pressed="false">Anual <span class="pill">2 meses gratis</span></button>
+        </div>
+
+        <div class="plan-grid" id="plan-grid"></div>
+
+        <div class="compare-wrap reveal">
+          <button type="button" class="btn btn-ghost" id="compare-toggle" aria-expanded="false" aria-controls="compare-panel">
+            <i class="fa-solid fa-table-columns" aria-hidden="true"></i> <span>Comparar planes en detalle</span>
+          </button>
+          <div class="compare-panel" id="compare-panel" hidden>
+            <div class="table-scroll">
+              <table class="compare-table" id="compare-table">
+                <caption class="sr-only">Comparación de planes</caption>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AGENDA ============ -->
+    <section class="section section--alt" id="agenda" aria-labelledby="agenda-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Agenda</span>
+          <h2 id="agenda-title">Elige dentista y horario</h2>
+          <p>Toca un horario libre para reservarlo. Los horarios se actualizan al instante.</p>
+        </div>
+
+        <div class="agenda-controls reveal">
+          <div>
+            <p class="control-label" id="specialty-label">Especialidad</p>
+            <div class="chip-group" id="specialty-filters" role="group" aria-labelledby="specialty-label"></div>
+          </div>
+          <div>
+            <p class="control-label" id="day-label">Día</p>
+            <div class="day-strip" id="day-strip" role="group" aria-labelledby="day-label"></div>
+          </div>
+        </div>
+
+        <div class="dentist-grid" id="dentist-grid" aria-live="polite"></div>
+        <p class="legend"><span class="legend-dot legend-dot--free"></span> Disponible <span class="legend-dot legend-dot--busy"></span> Ocupado</p>
+      </div>
+    </section>
+
+    <!-- ============ BENEFICIOS ============ -->
+    <section class="section" id="beneficios" aria-labelledby="benef-title">
+      <div class="container benefits-layout">
+        <div class="benefits-visual reveal">
+          <img src="./assets/images/consultorio.svg" alt="Ilustración de nuestro consultorio con sillón dental y lámpara" width="520" height="420" loading="lazy">
+          <div class="exp-badge">
+            <strong>20+</strong>
+            <span>años en Lima</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-head section-head--left reveal">
+            <span class="section-kicker">Por qué elegirnos</span>
+            <h2 id="benef-title">Un consultorio que habla tu idioma</h2>
+            <p>Experiencia de dos décadas con la atención cercana que esperas.</p>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit-card reveal">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+              <div><h3>20 años de experiencia</h3><p>Miles de sonrisas atendidas en Lima respaldan cada tratamiento.</p></div>
+            </article>
+            <article class="benefit-card reveal">
+              <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+              <div><h3>Precios para estudiantes</h3><p>15 % de descuento con carné y pagos en cuotas.</p></div>
+            </article>
+            <article class="benefit-card reveal">
+              <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+              <div><h3>Todo desde tu celular</h3><p>Agenda, consulta y cancela sin llamar a nadie.</p></div>
+            </article>
+            <article class="benefit-card reveal">
+              <i class="fa-solid fa-microscope" aria-hidden="true"></i>
+              <div><h3>Tecnología digital</h3><p>Radiografía digital y simulación 3D de tu sonrisa.</p></div>
+            </article>
+            <article class="benefit-card reveal">
+              <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+              <div><h3>Trato personalizado</h3><p>Te explicamos cada paso y vamos a tu ritmo.</p></div>
+            </article>
+            <article class="benefit-card reveal">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              <div><h3>Horarios amplios</h3><p>Hasta las 8:00 p. m. y sábados por la mañana.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-head reveal">
+          <span class="section-kicker">Preguntas frecuentes</span>
+          <h2 id="faq-title">Resolvemos tus dudas</h2>
+          <p>¿No encuentras la tuya? Pregúntale a Denty en el chat.</p>
+        </div>
+        <div class="accordion" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner reveal">
+        <div>
+          <h2 id="cta-title">Tu primera evaluación desde S/ 43 con carné</h2>
+          <p>Evaluación completa con radiografía digital y plan de tratamiento por escrito.</p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-white btn-lg" data-action="open-booking" data-service="evaluacion">Reservar evaluación</button>
+          <button type="button" class="btn btn-ghost-light btn-lg" data-action="open-chat">Hablar con Denty</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="footer" id="contacto">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand brand--light">
+          <img src="./assets/icons/logo.svg" alt="" width="40" height="40">
+          <span class="brand-name">Doctor<span>Q</span>Dent</span>
+        </a>
+        <p>Consultorio dental profesional en Lima con más de 20 años de experiencia y atención personalizada para jóvenes y universitarios.</p>
+        <div class="socials" aria-label="Redes sociales">
+          <a href="#contacto" class="social" data-action="social" data-network="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#contacto" class="social" data-action="social" data-network="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+          <a href="#contacto" class="social" data-action="social" data-network="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#contacto" class="social" data-action="social" data-network="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Enlaces rápidos</h3>
+        <ul class="footer-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#agenda">Agenda de dentistas</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><button type="button" class="footer-link-btn" data-action="open-mycita">Consultar mi cita</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Contacto</h3>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="footer-address"></span></li>
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <span id="footer-phone"></span></li>
+          <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span id="footer-whatsapp"></span></li>
+          <li><i class="fa-regular fa-envelope" aria-hidden="true"></i> <span id="footer-email"></span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Horarios</h3>
+        <ul class="footer-hours" id="footer-hours"></ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> DoctorQDent. Prototipo educativo con datos ficticios.</p>
+      <div class="footer-legal">
+        <button type="button" class="footer-link-btn" data-action="open-legal" data-legal="privacy">Política de privacidad</button>
+        <button type="button" class="footer-link-btn" data-action="open-legal" data-legal="terms">Términos y condiciones</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL: AGENDAR CITA ============ -->
+  <div class="modal" id="modal-booking" role="dialog" aria-modal="true" aria-labelledby="booking-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog modal-dialog--wide">
+      <button type="button" class="modal-close" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+
+      <div id="booking-form-view">
+        <div class="modal-head">
+          <span class="modal-icon"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span>
+          <div>
+            <h2 id="booking-title">Agenda tu cita</h2>
+            <p>Reserva de demostración: no se agenda una cita real.</p>
+          </div>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bk-service">Tratamiento</label>
+              <select id="bk-service" name="serviceId" required></select>
+            </div>
+            <div class="field">
+              <label for="bk-dentist">Dentista</label>
+              <select id="bk-dentist" name="dentistId" required></select>
+            </div>
+            <div class="field field--full">
+              <label for="bk-date">Día</label>
+              <select id="bk-date" name="date" required></select>
+            </div>
+            <div class="field field--full">
+              <span class="label" id="bk-time-label">Horario</span>
+              <div class="slot-grid" id="bk-times" role="radiogroup" aria-labelledby="bk-time-label" aria-describedby="err-time"></div>
+              <p class="field-error" id="err-time"></p>
+            </div>
+            <div class="field">
+              <label for="bk-name">Nombre completo</label>
+              <input type="text" id="bk-name" name="name" autocomplete="name" maxlength="60" placeholder="Ej. Ana Torres" aria-describedby="err-name">
+              <p class="field-error" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label for="bk-phone">Celular</label>
+              <input type="tel" id="bk-phone" name="phone" autocomplete="tel" inputmode="numeric" maxlength="11" placeholder="9XX XXX XXX" aria-describedby="err-phone">
+              <p class="field-error" id="err-phone"></p>
+            </div>
+            <div class="field field--full">
+              <label for="bk-email">Correo electrónico</label>
+              <input type="email" id="bk-email" name="email" autocomplete="email" maxlength="80" placeholder="tucorreo@ejemplo.com" aria-describedby="err-email">
+              <p class="field-error" id="err-email"></p>
+            </div>
+            <div class="field field--full">
+              <label for="bk-notes">Comentario (opcional)</label>
+              <textarea id="bk-notes" name="notes" rows="2" maxlength="300" placeholder="Cuéntanos si tienes alguna molestia"></textarea>
+            </div>
+            <div class="field field--full">
+              <label class="check">
+                <input type="checkbox" id="bk-student" name="student">
+                <span>Tengo carné universitario vigente (15 % de descuento en servicios aplicables)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="bk-terms" name="terms" aria-describedby="err-terms">
+                <span>Acepto la <button type="button" class="inline-link" data-action="open-legal" data-legal="privacy">política de privacidad</button></span>
+              </label>
+              <p class="field-error" id="err-terms"></p>
+            </div>
+          </div>
+
+          <div class="booking-summary" id="booking-summary" aria-live="polite"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="booking-submit">
+              <span class="btn-label">Confirmar reserva</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="booking-success-view" class="success-view" hidden>
+        <span class="success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+        <h2 tabindex="-1" id="booking-success-title">¡Listo! Tu cita de demostración quedó registrada</h2>
+        <p>Guarda este código para consultarla o cancelarla:</p>
+        <div class="code-box">
+          <strong id="booking-code">DQD-0000</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-code"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar</button>
+        </div>
+        <dl class="detail-list" id="booking-details"></dl>
+        <p class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Es una simulación: no se agendó una cita real ni se enviará ninguna confirmación.</p>
+        <div class="modal-actions modal-actions--center">
+          <button type="button" class="btn btn-ghost" id="booking-another">Agendar otra</button>
+          <button type="button" class="btn btn-primary" data-close>Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: MI CITA ============ -->
+  <div class="modal" id="modal-mycita" role="dialog" aria-modal="true" aria-labelledby="mycita-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal-head">
+        <span class="modal-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
+        <div>
+          <h2 id="mycita-title">Consulta tu cita</h2>
+          <p>Escribe el código que recibiste al reservar.</p>
+        </div>
+      </div>
+      <form id="mycita-form" class="inline-form" novalidate>
+        <label for="mycita-code" class="sr-only">Código de cita</label>
+        <input type="text" id="mycita-code" placeholder="DQD-XXXX" maxlength="8" autocomplete="off" aria-describedby="err-code">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+      <p class="field-error" id="err-code"></p>
+      <div id="mycita-result" aria-live="polite"></div>
+      <div id="mycita-recent"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: PLAN ============ -->
+  <div class="modal" id="modal-plan" role="dialog" aria-modal="true" aria-labelledby="plan-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div id="plan-form-view">
+        <div class="modal-head">
+          <span class="modal-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+          <div>
+            <h2 id="plan-title">Afíliate al plan</h2>
+            <p id="plan-subtitle">Solicitud de demostración, sin pagos.</p>
+          </div>
+        </div>
+        <form id="plan-form" novalidate>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="pl-name">Nombre completo</label>
+              <input type="text" id="pl-name" autocomplete="name" maxlength="60" aria-describedby="err-pl-name">
+              <p class="field-error" id="err-pl-name"></p>
+            </div>
+            <div class="field field--full">
+              <label for="pl-email">Correo electrónico</label>
+              <input type="email" id="pl-email" autocomplete="email" maxlength="80" aria-describedby="err-pl-email">
+              <p class="field-error" id="err-pl-email"></p>
+            </div>
+            <div class="field field--full">
+              <label for="pl-uni">¿Dónde estudias?</label>
+              <select id="pl-uni">
+                <option value="">Prefiero no decirlo</option>
+                <option>Universidad pública</option>
+                <option>Universidad privada</option>
+                <option>Instituto técnico</option>
+                <option>Ya terminé mis estudios</option>
+              </select>
+            </div>
+          </div>
+          <p class="note"><i class="fa-solid fa-lock" aria-hidden="true"></i> No pedimos datos de tarjeta. Esta solicitud es solo una simulación.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="plan-submit"><span class="btn-label">Enviar solicitud</span></button>
+          </div>
+        </form>
+      </div>
+      <div id="plan-success-view" class="success-view" hidden>
+        <span class="success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+        <h2 tabindex="-1" id="plan-success-title">¡Solicitud enviada!</h2>
+        <p id="plan-success-text"></p>
+        <p class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Simulación: no se creó ninguna afiliación ni se hará ningún cobro.</p>
+        <div class="modal-actions modal-actions--center">
+          <button type="button" class="btn btn-primary" data-close>Perfecto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: LEGAL ============ -->
+  <div class="modal" id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="legal-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <h2 id="legal-title">Política de privacidad</h2>
+      <div class="legal-body" id="legal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NOTIFICACIONES ============ -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ============ ASISTENTE VIRTUAL DENTY ============ -->
+  <div class="chatbot" id="chatbot">
+    <div class="chat-tooltip" id="chat-tooltip" hidden>
+      <span>¿Necesitas ayuda? 🦷</span>
+      <button type="button" class="chat-tooltip-close" id="chat-tooltip-close" aria-label="Ocultar mensaje"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+
+    <button type="button" class="chat-launcher" id="chat-launcher" aria-expanded="false" aria-controls="chat-window" aria-label="Abrir chat con Denty">
+      <span class="chat-launcher-pulse" aria-hidden="true"></span>
+      <i class="fa-regular fa-comment-dots chat-launcher-icon chat-launcher-icon--open" aria-hidden="true"></i>
+      <i class="fa-solid fa-chevron-down chat-launcher-icon chat-launcher-icon--close" aria-hidden="true"></i>
+      <span class="chat-badge" id="chat-badge" hidden>1</span>
+    </button>
+
+    <section class="chat-window" id="chat-window" role="dialog" aria-label="Chat con Denty, asistente virtual" hidden>
+      <header class="chat-header">
+        <img src="./assets/icons/denty.svg" alt="" class="chat-avatar" width="42" height="42">
+        <div class="chat-identity">
+          <h2>Denty</h2>
+          <p class="chat-status"><span class="status-dot" aria-hidden="true"></span> <span id="chat-status-text">En línea · modo demo</span></p>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="chat-icon-btn" id="chat-new" aria-label="Nueva conversación" title="Nueva conversación"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+          <button type="button" class="chat-icon-btn" id="chat-minimize" aria-label="Minimizar chat" title="Minimizar"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+          <button type="button" class="chat-icon-btn" id="chat-close" aria-label="Cerrar chat" title="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+      </header>
+
+      <div class="chat-body">
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form class="chat-input" id="chat-form" autocomplete="off">
+          <label for="chat-text" class="sr-only">Escribe tu mensaje</label>
+          <input type="text" id="chat-text" maxlength="500" placeholder="Escribe tu mensaje…" enterkeyhint="send">
+          <button type="submit" class="chat-send" id="chat-send" aria-label="Enviar mensaje"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+        <p class="chat-disclaimer">Respuestas predefinidas de demostración. No es un sistema de IA.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Orden de carga: datos → motor del asistente → interfaz del chat → interacciones generales -->
+  <script src="./js/data.js" defer></script>
+  <script src="./js/assistant-service.js" defer></script>
+  <script src="./js/chatbot.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
